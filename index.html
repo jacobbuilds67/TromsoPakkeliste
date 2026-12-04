@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#102a48">
+    <meta name="description" content="En enkel pakkeliste til en uge i Tromsø om vinteren.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Tromsø pakkeliste">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./icons/icon.svg">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Tromsø pakkeliste</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Gå til indhold</a>
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true"><span>✦</span></div>
+      <div><p class="eyebrow">En uge i Nordnorge</p><h1>Tromsø pakkeliste</h1></div>
+      <button class="icon-button" id="reset-button" type="button" aria-label="Nulstil pakkeliste">↺</button>
+    </header>
+
+    <main id="main-content">
+      <section class="hero-card" aria-labelledby="hero-title">
+        <div><p class="eyebrow">Klar til kulde, vind og nordlys</p><h2 id="hero-title">Pak roligt. Oplev mere.</h2><p>Lag-på-lag til omkring 0 °C, lange aftener ude og koldt vejr på havet.</p></div>
+        <div class="hero-weather" aria-label="Forventet temperatur omkring 0 grader Celsius"><span>0°</span><small>forventet</small></div>
+      </section>
+
+      <section class="status-grid" aria-label="Pakkestatus">
+        <div class="status-card status-card--accent"><span class="status-label">Pakket</span><strong id="packed-count">0 af 0</strong><div class="progress-track"><span id="progress-bar"></span></div></div>
+        <div class="status-card"><span class="status-label">Kuffert</span><strong id="weight-total">0,0 kg</strong><small id="weight-remaining">23,0 kg tilbage</small></div>
+      </section>
+
+      <section class="weight-card" aria-labelledby="weight-title">
+        <div class="section-heading"><div><p class="eyebrow">Indchecket bagage</p><h2 id="weight-title">Hold øje med vægten</h2></div><span class="limit-badge">Maks. 23 kg</span></div>
+        <p class="muted">Indtast kuffertens egen vægt og eventuelt vægten på enkelte ting. Håndbagage og det, du har på, tæller ikke med.</p>
+        <label class="field-label" for="case-weight">Kuffertens egen vægt</label>
+        <div class="input-with-unit"><input id="case-weight" type="number" min="0" max="23" step="0.1" inputmode="decimal" placeholder="0,0"><span>kg</span></div>
+        <div id="weight-message" class="weight-message" aria-live="polite">Tilføj vægt for at se, hvor meget plads du har tilbage.</div>
+      </section>
+
+      <section class="list-tools" aria-label="Filtrering og handlinger">
+        <div class="segmented" role="group" aria-label="Vis pakkepunkter"><button class="is-active" type="button" data-filter="all">Alle</button><button type="button" data-filter="open">Mangler</button><button type="button" data-filter="packed">Pakket</button></div>
+        <button class="add-button" id="add-button" type="button"><span aria-hidden="true">＋</span> Tilføj ting</button>
+      </section>
+      <div id="list" aria-live="polite"></div>
+
+      <section class="tips-card" aria-labelledby="tips-title"><div class="section-heading"><div><p class="eyebrow">Små ting, stor forskel</p><h2 id="tips-title">Gode råd til turen</h2></div><span class="tips-icon" aria-hidden="true">❄</span></div><ul><li>Pak ekstra kamerabatterier i håndbagagen.</li><li>Opbevar reservebatterier varmt, fx i en inderlomme.</li><li>Tag kameraet langsomt ind i varmen efter kulde for at mindske kondens.</li><li>Undersøg, om turarrangørerne udlåner termodragt eller vinterstøvler.</li><li>Tjek den aktuelle vejrudsigt før afrejse.</li></ul></section>
+    </main>
+    <footer><span>Gemmes automatisk på denne enhed</span><span id="offline-status">Offline-klar</span></footer>
+
+    <dialog id="item-dialog"><form method="dialog" id="item-form"><div class="dialog-header"><div><p class="eyebrow">Din egen pakkeliste</p><h2>Tilføj en ting</h2></div><button class="close-button" value="cancel" type="submit" aria-label="Luk">×</button></div><label class="field-label" for="new-name">Hvad vil du pakke?</label><input id="new-name" required placeholder="Fx læbepomade"><div class="form-row"><div><label class="field-label" for="new-area">Hvor skal den være?</label><select id="new-area"><option value="kuffert">Indchecket kuffert</option><option value="håndbagage">Håndbagage</option><option value="på">Det jeg tager på</option></select></div><div><label class="field-label" for="new-qty">Antal</label><input id="new-qty" type="number" min="1" value="1"></div></div><div class="dialog-actions"><button class="secondary-button" value="cancel" type="submit">Annuller</button><button class="primary-button" value="default" type="submit">Tilføj ting</button></div></form></dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
